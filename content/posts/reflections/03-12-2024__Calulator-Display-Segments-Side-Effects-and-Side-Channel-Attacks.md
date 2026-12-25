@@ -13,7 +13,10 @@ draft: false
 
 # Disclaimer - Update
 
-### This Article is not accurate. It can be understood as an allegory for a buffer overflow, however it is not an accurate representation of a side channel attack. It is, however, still an accurate representation of my learning journey when I started 2 years ago; as an initiate, a greenhorn, a neophyte.
+### This Article is not accurate. It can be understood as an allegory for a buffer overflow, however it is not an accurate representation of a side channel attack. It is, however, still an accurate representation of my learning journey when I started 2 years ago; as an initiate, a greenhorn, a neophyte. 
+
+> I intend on keeping this article online just so I can look back at how bad I was at this stuff a couple years ago. 
+>> "_Yay Accountability! SMH... What the hell was I thinking? Side Channel Attacks..._"
 
 This week, it happened. Just like clockwork the gears of my mind began to turn. Side channels, a concept once all too unfamiliar finally revelead its secrets to me, unravelling in all its beauty, while revisiting the basics of computer hardware.
 
