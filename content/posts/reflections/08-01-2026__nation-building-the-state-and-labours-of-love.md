@@ -20,7 +20,7 @@ To my brother,
 
 To my sister,
 
-To everyone else (including Z.), for the all the pain, suffering, insecurity and showing me the darker side of humanity; all of which I transmuted into motivation, purpose, strength, peace and security.
+To everyone else (including Z. & Co.), for the all the pain, suffering, insecurity and showing me the darker side of humanity; all of which I transmuted into motivation, purpose, strength, peace and security.
 
 And most of all to R. Thank you for everything (the time we shared and everything else I hold sacred; truly special).
 
