@@ -1,15 +1,19 @@
 ---
 title: 'Calulator Display Segments, Side Effects, and Side Channel Attacks'
 date: 2024-12-03T22:25:57+05:30
-lastmod: 2024-12-03T22:25:57+05:30
+lastmod: 2026-12-26T00:34:00+05:30
 slug: 'calulator-display-segments-side-effects-and-side-channel-attacks/'
 description: 'How I accidentally understood side channel attacks while revisiting the basics of computer hardware'
 image: 'images/segmented-display.jpg'
 caption: ''
-categories: [featured, reflections]
+categories: [reflections]
 tags: [hardware, logic-gates, logic-circuits, side-channel, side-effects, segmented-lcd, roppers]
 draft: false
 ---
+
+# Update
+
+__This Article is not accurate. It can be understood as an allegory for a buffer overflo, however it is not an accurate representation of a side channel attack. It is, however, still an accurate representation of my learning journey when I started 2 years ago as an initiate, a greenhorn, a neophyte.__
 
 This week, it happened. Just like clockwork the gears of my mind began to turn. Side channels, a concept once all too unfamiliar finally revelead its secrets to me, unravelling in all its beauty, while revisiting the basics of computer hardware.
 
