@@ -13,7 +13,7 @@ draft: false
 
 # Disclaimer - Update
 
-### This Article is not accurate. It can be understood as an allegory for a buffer overflow with a few modifications to the scenario below, however it is not an accurate representation of a side channel attack. It is, however, still an accurate depiction of my learning journey when I started 2 years ago; as an initiate, a greenhorn, a neophyte. 
+### This Article is not accurate. It is not an accurate representation of a side channel attack. It is, however, still an accurate depiction of my learning journey when I started 2 years ago; as an initiate, a greenhorn, a neophyte. 
 
 > I intend on keeping this article online just so I can look back at how bad I was at this stuff a couple years ago. 
 >> "_Yay Accountability! SMH... What the hell was I thinking? Side Channel Attacks..._"
