@@ -40,7 +40,14 @@
           </li>
 
         </ul>
+      </div>
 
+      <div id="writer" class="flex items-center space-x-4">
+        <div class="flex items-center space-x-4 flex-nowrap whitespace-nowrap overflow-x-auto">
+          {{- $dateMachine := .Lastmod | time.Format "2006-01-02T15:04:05-07:00" -}}
+          {{- $dateHuman := .Lastmod | time.Format ":date_long" -}}
+          <span><span>Modified: </span><time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time></span>
+        </div>
       </div>
       
     </header>
