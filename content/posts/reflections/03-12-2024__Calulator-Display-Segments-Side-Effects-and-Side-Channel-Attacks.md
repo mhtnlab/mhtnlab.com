@@ -11,9 +11,9 @@ tags: [hardware, logic-gates, logic-circuits, side-channel, side-effects, segmen
 draft: false
 ---
 
-# Update
+# Disclaimer - Update
 
-__This Article is not accurate. It can be understood as an allegory for a buffer overflo, however it is not an accurate representation of a side channel attack. It is, however, still an accurate representation of my learning journey when I started 2 years ago as an initiate, a greenhorn, a neophyte.__
+### This Article is not accurate. It can be understood as an allegory for a buffer overflow, however it is not an accurate representation of a side channel attack. It is, however, still an accurate representation of my learning journey when I started 2 years ago; as an initiate, a greenhorn, a neophyte.
 
 This week, it happened. Just like clockwork the gears of my mind began to turn. Side channels, a concept once all too unfamiliar finally revelead its secrets to me, unravelling in all its beauty, while revisiting the basics of computer hardware.
 
