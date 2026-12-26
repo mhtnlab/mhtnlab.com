@@ -19,11 +19,13 @@ A bit of background before we delve into the depths of the mind:
 
 ## Prelude
 
-This year I found myself pondering the question of consciousness more frequently. Perhaps it's just the trajectory world's taking, perhaps it's something else. What I can say though- it is getting increasingly difficult to ignore the impact of machine learning models and artificial neural networks (more casually referred to as 'AI' by the world at large) on our collective civilization. These models are increasingly able to perform a growing number of intelligent tasks, this much is true, but are they capable of sentience or conscious thought? What happens when humans are no longer the Apex Intelligence on our blue planet?
+This year I found myself pondering the question of consciousness more frequently. Perhaps it's just the trajectory world's taking, perhaps it's something else. What I can say though- it is getting increasingly difficult to ignore the impact of machine learning models and artificial neural networks (more casually referred to as 'AI' by the world at large) on our collective civilization. 
+
+These models are increasingly able to perform a growing number of intelligent tasks, this much is true, but are they capable of sentience or conscious thought? What happens when humans are no longer the Apex Intelligence on our blue planet?
 
 > Intelligence enables control. [1, pp. 40-44]
 
-These models are becoming increasingly capable at completing intelligent tasks once reserved for humans (and/or other higher order intelligent life-forms, however as far we're aware we're currently at the Apex of Intelligence). While these models are capable of completing some, if not most, tasks previously assumed only possible by humans, are they capable of forming conscious thought? That is to ask: can they demonstrate a level of sentience? Can they display sentimental behaviour, experience feelings or base their processing of stimuli on emotion?
+These models are becoming increasingly capable at completing intelligent tasks once reserved for humans (and/or other higher order intelligent life-forms, however as far we're aware we're currently at the Apex of Intelligence). While these models are capable of completing some, if not most, tasks previously assumed only possible by humans, are they capable of forming conscious thought? This begs the question: can they demonstrate a level of sentience? Can they display sentimental behaviour, experience feelings or base their processing of stimuli on emotion?
 
 In order for us to explore machine sentience or if these models are truly capable of human level thought and feelings, we first need to understand them. Let us begin by defining a few terms. You will note that I am using these terms in the broadest way possible as defined by Max Tegmark, renowned Physicist and Author of the book "Life 3.0, Being human in the age of Artificial Intelligence."
 
@@ -35,7 +37,7 @@ Intelligence is the ability (to adapt and) accomplish complex goals [1, Table 1.
 
 ### Artificial Intelligence
 
-These advancements wouldn't be possible without electricity, cooling and refrigeration and compressor technology, advancements in networking and communications and optical cabling, advancements in silicon manufacturing, etc.
+These advancements wouldn't be possible without electricity, cooling and refrigeration and compressor technology, advancements in networking and communications and optical cabling, advancements in silicon manufacturing, etc. 
 
 ### Neural Networks and Machine Learning Models
 
