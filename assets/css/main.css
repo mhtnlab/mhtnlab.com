@@ -739,16 +739,7 @@ video {
 
 .prose :where(code):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
   color: var(--tw-prose-code);
-  font-weight: 600;
   font-size: 0.875em;
-}
-
-.prose :where(code):not(:where([class~="not-prose"],[class~="not-prose"] *))::before {
-  content: "`";
-}
-
-.prose :where(code):not(:where([class~="not-prose"],[class~="not-prose"] *))::after {
-  content: "`";
 }
 
 .prose :where(a code):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
@@ -889,7 +880,7 @@ video {
   --tw-prose-captions: #6b7280;
   --tw-prose-kbd: #111827;
   --tw-prose-kbd-shadows: 17 24 39;
-  --tw-prose-code: #111827;
+  --tw-prose-code: #e5e7eb;
   --tw-prose-pre-code: #e5e7eb;
   --tw-prose-pre-bg: #1f2937;
   --tw-prose-th-borders: #d1d5db;
@@ -2127,13 +2118,13 @@ video {
 }
 
 /* ==========================================================================
-   Oxblood: Code Snippets, CLI / Terminal & Hugo Chroma
+   Oxblood Space: Code Snippets, CLI / Terminal & Hugo Chroma
    ========================================================================== */
 
 :root {
   /* Cool slate background & stepped surfaces (aligned with #1f2937) */
   --ox-bg: #1f2937;        /* slate-800 / main code & CLI background */
-  --ox-surface: #111827;   /* slate-900 / recessed inline code & pills */
+  --ox-surface: #1f2937;;   /* slate-800 / recessed inline code & pills */
   --ox-selection: #374151; /* slate-700 / selection & highlighted lines */
   --ox-border: #374151;    /* slate-700 / subtle border */
 
@@ -2142,7 +2133,7 @@ video {
   --ox-muted: #9ca3af;     /* slate-400 / line numbers & muted labels */
   --ox-comment: #6b7280;   /* slate-500 / comments */
 
-  /* Oxblood syntax & CLI accents */
+  /* Oxblood Space syntax & CLI accents */
   --ox-keyword: #e0556b;   /* pink / @keyword */
   --ox-function: #e0a36a;  /* sun / @function */
   --ox-string: #c9a24a;    /* green / @string */
