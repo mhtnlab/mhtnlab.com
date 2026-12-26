@@ -885,7 +885,7 @@ video {
   --tw-prose-bullets: #d1d5db;
   --tw-prose-hr: #e5e7eb;
   --tw-prose-quotes: #111827;
-  --tw-prose-quote-borders: #e5e7eb;
+  --tw-prose-quote-borders: #CA8A04; /*#e5e7eb; */
   --tw-prose-captions: #6b7280;
   --tw-prose-kbd: #111827;
   --tw-prose-kbd-shadows: 17 24 39;
@@ -2124,4 +2124,254 @@ video {
     font-size: 3rem;
     line-height: 1;
   }
+}
+
+/* ==========================================================================
+   Oxblood: Code Snippets, CLI / Terminal & Hugo Chroma
+   ========================================================================== */
+
+:root {
+  /* Cool slate background & stepped surfaces (aligned with #1f2937) */
+  --ox-bg: #1f2937;        /* slate-800 / main code & CLI background */
+  --ox-surface: #111827;   /* slate-900 / recessed inline code & pills */
+  --ox-selection: #374151; /* slate-700 / selection & highlighted lines */
+  --ox-border: #374151;    /* slate-700 / subtle border */
+
+  /* Foreground & muted labels on #1f2937 */
+  --ox-fg: #e5e7eb;        /* crisp cool light gray */
+  --ox-muted: #9ca3af;     /* slate-400 / line numbers & muted labels */
+  --ox-comment: #6b7280;   /* slate-500 / comments */
+
+  /* Oxblood syntax & CLI accents */
+  --ox-keyword: #e0556b;   /* pink / @keyword */
+  --ox-function: #e0a36a;  /* sun / @function */
+  --ox-string: #c9a24a;    /* green / @string */
+  --ox-type: #e0b24a;      /* yellow / @type */
+  --ox-number: #d9743f;    /* orange / base09 */
+  --ox-error: #ff4d54;     /* red / base08 */
+  --ox-prompt: #cfad60;    /* vibrant_green / CLI prompt */
+}
+/* 1. Block code & CLI / terminal containers */
+pre,
+pre.chroma,
+.chroma,
+.cli,
+.terminal,
+.shell,
+[data-cli] {
+  background-color: var(--ox-bg);
+  color: var(--ox-fg);
+  border: 1px solid var(--ox-border);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* Reset nested code/samp inside block containers */
+pre > code,
+pre > samp,
+.chroma > code,
+.chroma > samp,
+.cli > code,
+.cli > samp,
+.terminal > code,
+.terminal > samp,
+.shell > code,
+.shell > samp,
+[data-cli] > code,
+[data-cli] > samp {
+  background-color: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* 2. Inline code, CLI commands/outputs & keycaps (outside <pre>) */
+:not(pre) > code,
+:not(pre) > samp,
+kbd,
+.cli-inline,
+.cmd {
+  background-color: var(--ox-surface);
+  color: var(--ox-fg);
+  border: 1px solid var(--ox-border);
+  border-radius: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.875em;
+}
+
+kbd {
+  box-shadow: 0 2px 0 var(--ox-border);
+}
+
+/* Selection highlight inside code & CLI elements */
+pre ::selection,
+.chroma ::selection,
+.cli ::selection,
+.terminal ::selection,
+.shell ::selection,
+:not(pre) > code ::selection,
+kbd ::selection {
+  background-color: var(--ox-selection);
+  color: var(--ox-fg);
+}
+
+/* 3. Optional CLI helpers */
+.cli-prompt,
+.shell-prompt {
+  color: var(--ox-prompt);
+  font-weight: 600;
+  user-select: none;
+}
+
+.cli-arg,
+.cli-flag {
+  color: var(--ox-type);
+}
+
+.cli-path,
+.cli-string {
+  color: var(--ox-string);
+}
+
+.cli-error {
+  color: var(--ox-error);
+}
+
+/* 4. Hugo Chroma lines & syntax tokens (scoped to .chroma .line .cl + tokens) */
+.chroma .line {
+  display: block;
+}
+
+.chroma .line .cl {
+  color: var(--ox-fg);
+}
+
+.chroma .ln,
+.chroma .lnt {
+  color: var(--ox-muted);
+}
+
+.chroma .hl {
+  background-color: var(--ox-selection);
+  display: block;
+}
+
+/* Comments */
+.chroma .line .cl .c,
+.chroma .line .cl .ch,
+.chroma .line .cl .cm,
+.chroma .line .cl .c1,
+.chroma .line .cl .cs,
+pre .token.comment,
+pre .hljs-comment {
+  color: var(--ox-comment);
+  font-style: italic;
+}
+
+/* Keywords, operators & shell command names */
+.chroma .line .cl .k,
+.chroma .line .cl .kc,
+.chroma .line .cl .kd,
+.chroma .line .cl .kn,
+.chroma .line .cl .kp,
+.chroma .line .cl .kr,
+.chroma .line .cl .kt,
+.chroma .line .cl .o,
+.chroma .line .cl .ow,
+pre .token.keyword,
+pre .token.operator,
+pre .hljs-keyword {
+  color: var(--ox-keyword);
+  font-style: italic;
+}
+
+/* Functions, methods & commands */
+.chroma .line .cl .nf,
+.chroma .line .cl .fm,
+pre .token.function,
+pre .hljs-title.function_,
+pre .hljs-function {
+  color: var(--ox-function);
+  font-weight: 600;
+}
+
+/* Strings, regex & escape sequences */
+.chroma .line .cl .s,
+.chroma .line .cl .sa,
+.chroma .line .cl .sb,
+.chroma .line .cl .sc,
+.chroma .line .cl .dl,
+.chroma .line .cl .sd,
+.chroma .line .cl .s2,
+.chroma .line .cl .se,
+.chroma .line .cl .sh,
+.chroma .line .cl .si,
+.chroma .line .cl .sx,
+.chroma .line .cl .sr,
+.chroma .line .cl .s1,
+.chroma .line .cl .ss,
+pre .token.string,
+pre .hljs-string {
+  color: var(--ox-string);
+}
+
+/* Types, classes, builtins & attributes/flags */
+.chroma .line .cl .nc,
+.chroma .line .cl .nn,
+.chroma .line .cl .no,
+.chroma .line .cl .nt,
+.chroma .line .cl .nb,
+.chroma .line .cl .bp,
+pre .token.class-name,
+pre .token.builtin,
+pre .hljs-title.class_,
+pre .hljs-type {
+  color: var(--ox-type);
+}
+
+/* Numbers, constants & literals */
+.chroma .line .cl .m,
+.chroma .line .cl .mb,
+.chroma .line .cl .mf,
+.chroma .line .cl .mh,
+.chroma .line .cl .mi,
+.chroma .line .cl .il,
+.chroma .line .cl .mo,
+pre .token.number,
+pre .token.boolean,
+pre .token.constant,
+pre .hljs-number,
+pre .hljs-literal {
+  color: var(--ox-number);
+}
+
+/* Identifiers, names, variables & punctuation */
+.chroma .line .cl .n,
+.chroma .line .cl .na,
+.chroma .line .cl .nd,
+.chroma .line .cl .ni,
+.chroma .line .cl .nl,
+.chroma .line .cl .nv,
+.chroma .line .cl .vc,
+.chroma .line .cl .vg,
+.chroma .line .cl .vi,
+.chroma .line .cl .p,
+pre .token.punctuation,
+pre .token.variable,
+pre .hljs-variable {
+  color: var(--ox-fg);
+}
+
+/* Errors */
+.chroma .line .cl .err {
+  color: var(--ox-error);
 }
