@@ -6,7 +6,7 @@ slug: '/confidentiality-integrity-and-authenticity/'
 description: 'The first part in my new series: security bytes'
 image: 'images/cia-glitch-matrix.jpg'
 caption: ''
-categories: [security, bytes]
+categories: [featured, security, bytes]
 tags: [CIA-triad, CIANA, infosec, cyber-security]
 draft: false
 ---
