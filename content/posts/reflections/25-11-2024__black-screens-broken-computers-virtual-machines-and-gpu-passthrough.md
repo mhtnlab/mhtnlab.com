@@ -54,13 +54,13 @@ I began by enabling IOMMU. How you enable IOMMU depends on how your system is co
 
 First, I grabbed my GPU's PCI ID.
 
-```
+```bash
 lspci -k | grep -E "NVIDIA"
 ```
 
 Next, I added the following boot options to my kernel.
 
-```
+```bash
 kernelstub --add-options "intel_iommu=on iommu=pt vfio-pci.ids=xxxx:xxxx"
 ```
 
@@ -68,7 +68,7 @@ kernelstub --add-options "intel_iommu=on iommu=pt vfio-pci.ids=xxxx:xxxx"
 
 I then made sure that vfio-pci drivers are loaded into the kernel. There are better ways to do this.
 
-```
+```bash
 cd /etc/modprobe.d/
 touch vfio.conf
 nvim vfio.conf
@@ -76,14 +76,14 @@ nvim vfio.conf
 
 Here are the options I used:
 
-```
+```bash
 options vfio-pci ids=xxxx:xxxx
 softdep nvidia pre: vfio-pci
 ```
 
 Finally, I updated my initframs and rebooted the system.
 
-```
+```bash
 update-initramfs -c -k $(uname -r)
 reboot -- now
 ```
@@ -96,7 +96,7 @@ While GPU passthrough worked just fine, this wasn't the most efficient way to do
 
 At the behest of the LLM I blacklisted all my nvidia drivers. Something I would come to regret.
 
-```
+```bash
 cd /etc/modprobe.d
 touch blacklist.conf
 nvim blacklist-nvidia.conf
@@ -104,21 +104,21 @@ nvim blacklist-nvidia.conf
 
 Here's my exact configuration at the time:
 
-```
+```bash
 blacklist nvidia
 blacklist nouveau
 ```
 
 After this configuration I updated my configuration and rebooted.
 
-```
+```bash
 update-initramfs -c -k $(uname -r)
 reboot -- now
 ```
 
 **Pro tip:** to see what boot options your kernel is using, type the following command.
 
-```
+```bash
 kernelstub -v
 ```
 
@@ -137,7 +137,7 @@ Once I was chrooted in I mounted all the necessary block file systems and immedi
 
 Or atleast I would like to think so - I spent longer on this than I'm willing to admit.
 
-```
+```bash
 mount /dev/nvme0n1p3 /mnt
 mount /dev/nvme0n1p1 /mnt/boot/efi
 
@@ -152,7 +152,7 @@ mount -t tmpfs none /mnt/tmp
 
 After switching to my user I then deleted the blacklist config and re-ran update-initramfs. Et voilà Pongo!
 
-```
+```bash
 cd /etc/modprobe.d
 rm blacklist-nvidia
 update-initramfs -c -k $(uname -r)
