@@ -39,6 +39,11 @@ summaryLength = '20' # <- 20 words are approximately 160 characters
   	source = 'assets'
   	target = 'static'
 
+[markup]
+  [markup.highlight]
+    codeFences = true
+    noClasses = false
+
 contentDir = 'content/posts/'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
