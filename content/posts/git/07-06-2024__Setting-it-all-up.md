@@ -33,7 +33,7 @@ If you're new to linux, fear not! This tutorial will hold your hand all the way 
 
 Start by adding your name and email to your git config:
 
-```
+```bash
 git config --global user.name yourname
 git config --global user.email someone@example.com
 ```
@@ -48,7 +48,7 @@ Here's how you generate ssh keys on modern systems. I recommend you skip this co
 
 #### On Current/Modern Systems
 
-```
+```bash
 ssh-keygen -t ed25519 -C "someone@example.com"
 ```
 
@@ -56,7 +56,7 @@ If you're on a older system(you'll know if the above command fails), you'll want
 
 #### On Older Systems 
 
-```
+```bash
 ssh-keygen -t rsa -b 4096 -C "someone@example.com"
 ```
 
@@ -64,7 +64,7 @@ When generating your keys, make sure you use the same email you added to your gi
 
 Here's what you want to do:
 
-```
+```bash
 ssh-keygen -t ed25519 -C "someone@example.com" -f ~/.ssh/authkey
 ssh-keygen -t ed25519 -C "someone@example.com" -f ~/.ssh/signkey
 ```
@@ -73,13 +73,13 @@ You may also consider storing your keys elsewhere, backin giving your keys bette
 
 If you're on windows you want to type this command instead:
 
-```
+```bash
 ssh-keygen -t ed25519 -C "someone@example.com"
 ```
 
 You will then be prompted for where you want to store your keys.
 
-```
+```bash
 > Enter file in which to save the key (/c/Users/YOU/.ssh/id_ALGORITHM):[Press enter]
 ```
 
@@ -91,13 +91,13 @@ Now that you've generated your keys, you'll need to add them to the ssh-agent in
 
 Start a terminal and run the following command:
 
-```
+```bash
 eval "$(ssh-agent -s)"
 ```
 
 After which you can add your keys. Depending on how you set this up you may have to add your keys upon reboot/logon. 
 
-```
+```bash
 ssh-add ~/.ssh/id_ed25519
 ```
 
@@ -107,7 +107,7 @@ Needless to say, this is the same on windows, except for how directories work.
 
 Start a powershell as admin, then run the following commands:
 
-```
+```pwsh
 # start the ssh-agent in the background
 Get-Service -Name ssh-agent | Set-Service -StartupType Manual
 Start-Service ssh-agent
@@ -115,7 +115,7 @@ Start-Service ssh-agent
 
 Now start another terminal window without admin privileges and run the following command:
 
-```
+```pwsh
 ssh-add c:/Users/YOU/.ssh/id_ed25519
 ```
 
@@ -131,7 +131,7 @@ Fire up a terminal and install gpg if you don't have it installed yet. Use your 
 
 Then run this command:
 
-```
+```bash
 gpg --full-generate-key
 ```
 > I recommend going with the defaults. If you're on a modern system, Elliptic Curve Cryptography (ECC), particularly the ED25519 algorithm, should be the default.
@@ -146,7 +146,7 @@ You should then be prompted to set an expiry date for your key. Notice I've set 
 
 You can select other measures of time too.
 
-```
+```bash
 30 - sets expiry for 30 days
 4w - sets expiry for 4 weeks
 1m - sets expiry for 1 month
@@ -185,12 +185,12 @@ By now you should have already set up ssh and gpg locally. Now you need to provi
 Now fill out the fields to add your new ssh key. You'll need to read the contents of your public ssh key. Should look something like `keyname.pub`. View the contents using cat, less, more or by otherwise opening the file. Personally, heres how I do it:
 
 On macOS
-```
+```bash
 cat ~/.ssh/<yourkeyname>.pub | pbcopy
 ```
 
 On Linux Systems
-```
+```bash
 cat ~/.ssh/<yourkeyname>.pub | xclip -selection clipboard
 ```
 
@@ -206,7 +206,7 @@ Now let's get your GPG Key(s) set up.
 
 Similarly, list your gpg keys.
 
-```
+```bash
 gpg --list-public-keys
 ```
 
@@ -214,7 +214,7 @@ gpg --list-public-keys
 
 Now copy your public gpg key:
 
-```
+```bash
 gpg --armor --export <enter your public key here> | pbcopy
 ```
 
@@ -228,7 +228,7 @@ Last, update your gitconfig, or as I like to call it congi.
 
 > I sometimes accidently type this out instead of config, pretty sure a may of you relate. No? Just me?
 
-```
+```bash
 nvim ~/.gitconfig
 ```
 ![](../../../images/gitconfig.png)

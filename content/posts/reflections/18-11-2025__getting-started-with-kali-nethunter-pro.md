@@ -60,14 +60,14 @@ Fire up a terminal (with ctrl + alt + T) and then navigate to /etc/apt/ and open
 
 > I would use neovim, but since we've just installed Kali Nethunter, it likely isn't on the system yet.
 
-```
+```bash
 cd /etc/apt
 vi sources.list
 ```
 
 You could use nano instead, it's easier for beginners to grasp.
 
-```
+```bash
 nano sources.list
 ```
 
@@ -75,7 +75,7 @@ You may need to run the `vi` and `nano` commands with elevated privileges (sudo)
 
 The rest is simple. Simply replace the bit that says kali-rolling with kali-last-snapshot. Your config sources.list file should look something like this now.
 
-```
+```bash
 # See https://www.kali.org/docs/general-use/kali-linux-sources-list-repositories/
 deb http://http.kali.org/kali kali-last-snapshot main contrib non-free non-free-firmware
 
@@ -85,14 +85,14 @@ deb http://http.kali.org/kali kali-last-snapshot main contrib non-free non-free-
 
 You may simplify this. You can safely ignore the comments, especially source packages.
 
-```
+```bash
 deb http://http.kali.org/kali kali-last-snapshot main contrib non-free non-free-firmware
 
 ```
 
 Now that we've updated your system to use stable packages and expect long term stable updates to software packages, we'll need to update your package manager and installed packages.
 
-```
+```bash
 apt update && apt upgrade
 ```
 
@@ -102,26 +102,26 @@ There is a chance apt may fail upon first time use with certain nethunter device
 
 You'll first need to download the new key.
 
-```
+```bash
 curl -O https://archive.kali.org/archive-key.asc
 ```
 
 After downloading the key, you'll want to extract it and add it to your trusted keyring.
 
-```
+```bash
 sudo mkdir -p /etc/apt/keyrings
 sudo gpg --dearmor -o /etc/apt/keyrings/kali-archive-keyring.gpg archive-key.asc
 ```
 
 Now you'll need to update your sources.list again.
 
-```
+```bash
 deb [signed-by=/etc/apt/keyrings/kali-archive-keyring.gpg] http://http.kali.org/kali kali-last-snapshot main contrib non-free non-free-firmware
 ```
 
 Once you've done this, simply run the update command again for the changes to take effect.
 
-```
+```bash
 sudo apt update && sudo apt upgrade
 ```
 
@@ -141,7 +141,7 @@ In edge cases, you may not have a functional bluetooth system. Alternatively, if
 
 Create the Scripts directory and create and open the btfix script:
 
-```
+```bash
 mkdir ~/Scripts
 cd ~/Scripts
 touch btfix
@@ -152,7 +152,7 @@ If you already have a scripts folder in your home directory, you can use a diffe
 
 > Note to my friend: Or if I set the OnePlus 6T Nethunter up for you, I already created a few scripts including the btfix script. Hello, if you're reading this.
 
-```
+```bash
 sudo su
 rm /lib/firmware/qca/crnv21.bin
 cp /lib/firmware/updates/qca/oneplus6/crnv21.bin /lib/firmware/qca
@@ -165,7 +165,7 @@ Copy over this script and save your file. Then run the script and shutdown your 
 
 Run the Script:
 
-```
+```bash
 ./btfix
 ```
 
@@ -187,7 +187,7 @@ I still did not get OTG working, even with external power to my USB dock. I trie
 
 Navigate over to your ~/Scripts directory and create a file otg_fix.
 
-```
+```bash
 cd ~/Scripts
 touch otg_fix
 vi otg_fix
@@ -197,7 +197,7 @@ This script is meant for the default user `kali`
 
 If you're username or home directory has a different name or is located somewhere else, simply replace the `~kali` bits with `~<your username>` instead.
 
-```
+```bash
 sudo su
 mkdir ~kali/temp
 cd ~kali/temp
@@ -233,7 +233,7 @@ Also notice this script is specifically meant for A/B partitions and the OnePlus
 
 Run the script:
 
-```
+```bash
 ./otg_fix
 ```
 ### Legalese

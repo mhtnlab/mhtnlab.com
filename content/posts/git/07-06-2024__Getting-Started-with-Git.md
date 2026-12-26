@@ -44,13 +44,13 @@ If you're on Linux, chances are you already have Git pre-installed. If not, use 
 
 If you're on a Debian based distro (Ubuntu, Mint, Zorin, Pop!_OS, etc).
 
-```
+```bash
 sudo apt install git
 ```
 
 For those of you on other Linux distributions, such as Fedora, Red Hat, SUSE, or Arch, you can install Git using your distro's package manager. For example, on dnf based distros like Fedora and Red Hat, you would use:
 
-```
+```bash
 sudo dnf install git
 ```
 
@@ -62,7 +62,7 @@ For Windows users, Git provides a convenient installer that you can download fro
 
 Fire up a PowerShell as admin and run the following command:
 
-```
+```pwsh
 winget install git
 ```
 
@@ -76,7 +76,7 @@ Mac users can view all the options for downloading and installing the official G
 
 Once Homebrew has been installed, you can install Git by running the following command in your terminal.
 
-```
+```bash
 brew install git
 ```
 

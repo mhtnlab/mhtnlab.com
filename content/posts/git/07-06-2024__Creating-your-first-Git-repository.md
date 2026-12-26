@@ -29,7 +29,7 @@ Navigate to the root of the directory where you created your C project, and fire
 
 Now type the following into your terminal window:
 
-```
+```bash
 git init
 ```
 
@@ -37,7 +37,7 @@ You've created your first repo! Now get in there and start hacking.
 
 For demonstration, we'll create a simple Hello World program in C.
 
-```
+```bash
 touch hello.c
 ```
 
@@ -47,7 +47,7 @@ Here's what your program will look like:
 
 > Note: run your file after compiling the program. 
 
-```
+```bash
 gcc hello.c -o hello.out
 ./hello.out
 ```
@@ -68,7 +68,7 @@ After creating your remote code repository on GitHub, you'll want to upload or "
 
 Now get back into your terminal and add the remote (origin).
 
-```
+```bash
 echo "# hello.c" >> README.md
 git init
 git add .
