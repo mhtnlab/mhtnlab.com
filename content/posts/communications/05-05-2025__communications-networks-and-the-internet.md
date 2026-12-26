@@ -6,7 +6,7 @@ slug: '/communications-networks-and-the-internet/'
 description: 'An abstracted-away, easy-to-digest history of communications and the evolution of the internet'
 image: 'images/telco.jpg'
 caption: 'Photo by Nathan Anderson on Unsplash'
-categories: [featured, comms]
+categories: [comms]
 tags: [communications, the-internet, telco, networks, computer]
 draft: false
 ---
