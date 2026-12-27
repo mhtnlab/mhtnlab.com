@@ -738,7 +738,7 @@ video {
 }
 
 .prose :where(code):not(:where([class~="not-prose"],[class~="not-prose"] *)) {
-  color: var(--tw-prose-invert-inline-code-bg);
+  color: var(--tw-prose-inline-code);
   background-color: var(--tw-prose-inline-code-bg);
   font-size: 0.875em;
 }
@@ -863,6 +863,8 @@ video {
   --tw-prose-pre-code: #e5e7eb;
   --tw-prose-inline-code-bg: #dbeafe;
   --tw-prose-invert-inline-code-bg: #1e3a8a;
+  --tw-prose-inline-code: #1e3a8a;
+  --tw-prose-invert-inline-code: #dbeafe;
   --tw-prose-pre-bg: #1f2937;
   --tw-prose-th-borders: #d1d5db;
   --tw-prose-td-borders: #e5e7eb;
@@ -2110,9 +2112,8 @@ video {
 :root {
   /* Cool slate background & stepped surfaces (aligned with #1f2937) */
   --ox-bg: #1f2937;        /* slate-800 / main code & CLI background */
-  --ox-surface: #1f2937;;   /* slate-800 / recessed inline code & pills */
+  --ox-surface: #1f2937;   /* slate-800 / recessed inline code & pills */
   --ox-selection: #374151; /* slate-700 / selection & highlighted lines */
-  --ox-border: #374151;    /* slate-700 / subtle border */
 
   /* Foreground & muted labels on #1f2937 */
   --ox-fg: #e5e7eb;        /* crisp cool light gray */
@@ -2138,7 +2139,6 @@ pre.chroma,
 [data-cli] {
   background-color: var(--ox-bg);
   color: var(--ox-fg);
-  border: 1px solid var(--ox-border);
   border-radius: 0.5rem;
   padding: 1rem 1.25rem;
   overflow-x: auto;
