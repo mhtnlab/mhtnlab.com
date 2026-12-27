@@ -44,6 +44,9 @@ summaryLength = '20' # <- 20 words are approximately 160 characters
     codeFences = true
     noClasses = false
 
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 contentDir = 'content/posts/'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
