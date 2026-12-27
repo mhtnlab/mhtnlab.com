@@ -6,7 +6,7 @@ slug: '/tin_eyes_artificial_minds_and_reasoning_consciousness_cold_and_calculate
 description: 'Intelligence, Goal Setting, Thoughts and Feelings and Conscious Experience'
 image: ''
 caption: ''
-categories: []
+categories: ['reflections']
 tags: [Philosophy, AI, Intelligence, Goals, Goal Oriented Behaviour, Machine Learning, Consciousness, Sentience, Thoughts, Feelings] 
 draft: false
 ---
