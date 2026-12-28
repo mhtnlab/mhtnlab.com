@@ -113,7 +113,7 @@
         const tagPills = tags
           .map(
             (tag) =>
-              `<span class="rounded-full bg-zinc-100 border px-2 py-0.5 text-xs text-zinc-500">${escapeHtml(tag)}</span>`
+              `<span class="rounded-full bg-zinc-100 border px-3 py-0.75 text-xs text-zinc-500">${escapeHtml(tag)}</span>`
           )
           .join(" ");
 
@@ -123,7 +123,7 @@
               <a href="${url}" class="hover:underline">${title}</a>
             </h2>
             <p class="text-sm text-zinc-500 mb-2">${snippet}</p>
-            ${tagPills ? `<div class="flex flex-wrap gap-x-4">${tagPills}</div>` : ""}
+            ${tagPills ? `<div class="flex flex-wrap">${tagPills}</div>` : ""}
           </article>
         `;
       })
