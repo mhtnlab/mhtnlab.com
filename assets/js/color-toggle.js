@@ -5,8 +5,8 @@
   if (targets.length === 0) return;
 
   const themes = [
-    { base: "bg-yellow-600", hover: "bg-yellow-700" },
-    { base: "bg-blue-500", hover: "bg-blue-600" },
+    { base: "bg-yellow-600", hover: "bg-yellow-700", hold: "bg-yellow-500" },
+    { base: "bg-blue-500", hover: "bg-blue-600", hold: "bg-blue-400" },
   ];
   const key = "colorIndex";
 
@@ -18,19 +18,49 @@
   const other = themes[nextIndex === 0 ? 1 : 0];
 
   targets.forEach((el) => {
-    el.classList.remove(other.base, other.hover);
+    el.classList.remove(other.base, other.hover, other.hold);
     el.classList.add(current.base);
   });
 
   if (button) {
+    let isHovered = false;
+    let isHolding = false;
+
+    const syncButtonState = () => {
+      button.classList.remove(current.base, current.hover, current.hold);
+      if (isHolding) {
+        button.classList.add(current.hold);
+      } else if (isHovered) {
+        button.classList.add(current.hover);
+      } else {
+        button.classList.add(current.base);
+      }
+    };
+
     button.addEventListener("mouseenter", () => {
-      button.classList.remove(current.base);
-      button.classList.add(current.hover);
+      isHovered = true;
+      syncButtonState();
     });
 
     button.addEventListener("mouseleave", () => {
-      button.classList.remove(current.hover);
-      button.classList.add(current.base);
+      isHovered = false;
+      isHolding = false;
+      syncButtonState();
     });
+
+    button.addEventListener("pointerdown", () => {
+      isHolding = true;
+      syncButtonState();
+    });
+
+    const releaseHold = () => {
+      if (!isHolding) return;
+      isHolding = false;
+      syncButtonState();
+    };
+
+    button.addEventListener("pointerup", releaseHold);
+    button.addEventListener("pointercancel", releaseHold);
+    window.addEventListener("pointerup", releaseHold);
   }
 })();
