@@ -4,17 +4,33 @@
   const targets = [badge, button].filter(Boolean);
   if (targets.length === 0) return;
 
-  const classes = ["bg-yellow-600", "bg-blue-500"];
+  const themes = [
+    { base: "bg-yellow-600", hover: "bg-yellow-700" },
+    { base: "bg-blue-500", hover: "bg-blue-600" },
+  ];
   const key = "colorIndex";
 
   const prev = sessionStorage.getItem(key);
   const nextIndex = prev === "0" ? 1 : 0;
   sessionStorage.setItem(key, String(nextIndex));
 
-  const activeClass = classes[nextIndex];
+  const current = themes[nextIndex];
+  const other = themes[nextIndex === 0 ? 1 : 0];
+
   targets.forEach((el) => {
-    classes.forEach((cls) => {
-      el.classList.toggle(cls, cls === activeClass);
-    });
+    el.classList.remove(other.base, other.hover);
+    el.classList.add(current.base);
   });
+
+  if (button) {
+    button.addEventListener("mouseenter", () => {
+      button.classList.remove(current.base);
+      button.classList.add(current.hover);
+    });
+
+    button.addEventListener("mouseleave", () => {
+      button.classList.remove(current.hover);
+      button.classList.add(current.base);
+    });
+  }
 })();
