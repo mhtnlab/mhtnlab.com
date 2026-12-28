@@ -10,7 +10,7 @@
     barForm?.querySelector('input[type="search"], input[type="text"], input:not([type])') ||
     null;
 
-  const SEARCH_PAGE_PATH = "search/";
+  const SEARCH_PAGE_PATH = "/search/";
 
   // Redirect submissions from the site-wide search-bar partial to the search results page
   if (barForm && barInput) {
