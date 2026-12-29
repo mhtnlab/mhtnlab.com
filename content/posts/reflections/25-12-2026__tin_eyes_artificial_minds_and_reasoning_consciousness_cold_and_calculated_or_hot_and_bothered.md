@@ -50,3 +50,43 @@ These advancements wouldn't be possible without electricity, cooling and refrige
 ### References
 
 1. M. Tegmark, Life 3.0: Being Human in the Age of Artificial Intelligence. New York, NY, USA: Alfred A. Knopf, 2017.
+
+---
+
+# IGNORE
+
+...or read on. You might learn something.
+
+> Not part of `this article`, just testing something new.
+
+So you're interested in learning the `C` programming language...
+
+You've come to the right place. I started my computer programming journey because I fell in love with `C`.
+
+> "Son, you know once you start there’s no going back. This means total commitment..." - Bryan Cranston as Hal from Malcolm in the Middle
+
+{{<terminal lang="C" title="Hello.c">}}
+#include <stdio.h>
+
+int main() {
+    printf("Hello, world!");
+    return 0;
+}
+{{</terminal>}}
+
+The `printf` function (formatted print) in C is very powerful. Use it if you need to work with formatted strings. For example:
+
+```C
+int countdown;
+/*
+ *
+ * Some code
+ *
+ */
+printf("Days Left Before X %d", countdown);
+...
+```
+
+Notice the `%d` format specifier. In the `C` language, a format specifier acts as a placeholder for a value. This value takes the place of the format specifier in the formatted string.
+
+In our case `%d` represents an integer value; it is a placeholder for the value of the variable our integer (`int`) variable `countdown`.
