@@ -2178,7 +2178,15 @@ video {
   --ox-number: #d9743f;    /* orange / base09 */
   --ox-error: #ff4d54;     /* red / base08 */
   --ox-prompt: #cfad60;    /* vibrant_green / CLI prompt */
+
+  /* macOS terminal window tokens */
+  --macos-bar-bg: #111827;
+  --macos-bar-border: #374151;
+  --macos-red: #ff5f56;
+  --macos-yellow: #ffbd2e;
+  --macos-green: #27c93f;
 }
+
 /* 1. Block code & CLI / terminal containers */
 pre,
 pre.chroma,
@@ -2400,4 +2408,101 @@ pre .hljs-variable {
 /* Errors */
 .chroma .line .cl .err {
   color: var(--ox-error);
+}
+
+/* ==========================================================================
+   macOS Terminal Window Overrides
+   ========================================================================== */
+
+.macos-terminal {
+  margin: 1.5rem 0;
+  background-color: var(--ox-bg);
+  color: var(--ox-fg);
+  border: 1px solid var(--macos-bar-border);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.28);
+}
+
+.macos-terminal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  background-color: var(--macos-bar-bg);
+  border-bottom: 1px solid var(--macos-bar-border);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.macos-terminal__lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.macos-terminal__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.macos-terminal__dot--close {
+  background-color: var(--macos-red);
+}
+
+.macos-terminal__dot--minimize {
+  background-color: var(--macos-yellow);
+}
+
+.macos-terminal__dot--maximize {
+  background-color: var(--macos-green);
+}
+
+.macos-terminal__title {
+  color: var(--ox-fg);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  flex: 1;
+}
+
+.macos-terminal__lang {
+  color: var(--ox-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* Flush Chroma / pre inside the terminal body */
+.macos-terminal__body > .highlight,
+.macos-terminal__body > pre,
+.macos-terminal__body .chroma {
+  margin: 0;
+  border-radius: 0;
+  background-color: var(--ox-bg);
+}
+
+.macos-terminal__body pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+}
+
+/* Shell prompt prefix for terminal languages */
+.macos-terminal[data-lang="bash"] .chroma .line .cl::before,
+.macos-terminal[data-lang="zsh"] .chroma .line .cl::before,
+.macos-terminal[data-lang="sh"] .chroma .line .cl::before {
+  content: "$ ";
+  color: var(--ox-prompt);
+  font-weight: 600;
+  user-select: none;
 }

@@ -1,0 +1,18 @@
+{{- $lang := .Get "lang" | default (.Get 0) | default "text" -}}
+{{- $title := .Get "title" | default (printf "Terminal - %s" $lang) -}}
+{{- $inner := trim .Inner "\r\n" -}}
+
+<div class="macos-terminal" data-lang="{{ $lang }}">
+  <div class="macos-terminal__bar" aria-hidden="true">
+    <span class="macos-terminal__lights">
+      <span class="macos-terminal__dot macos-terminal__dot--close"></span>
+      <span class="macos-terminal__dot macos-terminal__dot--minimize"></span>
+      <span class="macos-terminal__dot macos-terminal__dot--maximize"></span>
+    </span>
+    <span class="macos-terminal__title">{{ $title }}</span>
+    <span class="macos-terminal__lang">{{ $lang }}</span>
+  </div>
+  <div class="macos-terminal__body">
+    {{ highlight $inner $lang "" }}
+  </div>
+</div>
