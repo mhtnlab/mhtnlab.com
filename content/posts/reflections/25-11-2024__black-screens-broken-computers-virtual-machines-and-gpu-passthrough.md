@@ -179,7 +179,7 @@ Find the installed kernel version(s) on your mounted system (from inside the chr
 ls -la /boot/vmlinuz-* /lib/modules/
 ```
 
-Look at the version suffix on /boot/vmlinuz-<version> (or the directory name under /lib/modules/<version>).
+Look at the version suffix on `/boot/vmlinuz-<version>` (or the directory name under `/lib/modules/<version>`).
 
 ```bash
 update-initramfs -c -k <installed-kernel-version>
