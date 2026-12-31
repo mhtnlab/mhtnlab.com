@@ -1,4 +1,4 @@
-{{- $scripts := slice "js/insertoggle.js" "js/search.js" "js/color-toggle.js" "js/animate.js" -}}
+{{- $scripts := slice "js/insertoggle.js" "js/search.js" "js/animate.js" -}}
 {{- range $scripts -}}
   {{- with resources.Get . }}
     {{- if eq hugo.Environment "development" }}
